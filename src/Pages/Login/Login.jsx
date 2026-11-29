@@ -2,6 +2,11 @@ import { useState } from "react";
 import ResultModal from "../../components/ResultModal.jsx";
 import { login } from "../../../scripts/funcs/auth.js";
 import Loader from "../../components/Loader.jsx";
+import AIFloatingButton from
+  "../../features/AI/components/AIFloatingButton.jsx";
+
+import AIChat from
+  "../../features/AI/components/AIChat.jsx";
 const dashboardRoutes = {
   ADMIN: "/pages/Admin/Dashboard/dashboard.html",
   CUSTOMER: "/pages/Customer/dashboard.html",
@@ -18,6 +23,7 @@ function Login() {
   const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [modal, setModal] = useState(null);
+  const [isAIChatOpen, setIsAIChatOpen] = useState(false);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -196,7 +202,17 @@ function Login() {
           </div>
         </div>
       </div>
-      
+      {/* AI ASSISTANT */}
+
+{isAIChatOpen && (
+  <AIChat
+    onClose={() => setIsAIChatOpen(false)}
+  />
+)}
+
+<AIFloatingButton
+  onClick={() => setIsAIChatOpen(prev => !prev)}
+/>
  {loading && (
         <Loader
           message="Signing in..."
