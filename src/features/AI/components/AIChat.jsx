@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 function AIChat({ onClose }) {
@@ -27,6 +26,13 @@ function AIChat({ onClose }) {
     setIsLoading(true);
 
     try {
+      const updatedMessages = [
+        ...messages,
+        {
+          role: "user",
+          content: trimmedMessage,
+        },
+      ];
       // ارسال پیام به Backend
       const response = await fetch("/api/ai/chat", {
         method: "POST",
@@ -34,7 +40,7 @@ function AIChat({ onClose }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          message: trimmedMessage,
+          messages: updatedMessages,
         }),
       });
 
@@ -53,7 +59,6 @@ function AIChat({ onClose }) {
           content: data.answer,
         },
       ]);
-
     } catch (error) {
       console.error("AI Chat Error:", error);
 
@@ -62,10 +67,10 @@ function AIChat({ onClose }) {
         {
           id: Date.now() + 1,
           role: "assistant",
-          content: "متأسفانه در دریافت پاسخ مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
+          content:
+            "متأسفانه در دریافت پاسخ مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
         },
       ]);
-
     } finally {
       setIsLoading(false);
     }
@@ -73,7 +78,6 @@ function AIChat({ onClose }) {
 
   return (
     <div className="fixed bottom-24 right-6 z-50 w-80 overflow-hidden rounded-xl bg-white shadow-2xl">
-
       {/* Header */}
       <div className="flex items-center justify-between bg-blue-600 p-4 text-white">
         <h3 className="font-semibold">AutoCare AI</h3>
@@ -85,11 +89,8 @@ function AIChat({ onClose }) {
 
       {/* Messages */}
       <div className="h-80 space-y-3 overflow-y-auto p-4">
-
         {messages.length === 0 && (
-          <p className="text-sm text-gray-500">
-            سلام! چطور می‌توانم کمکت کنم؟
-          </p>
+          <p className="text-sm text-gray-500">سلام! چطور می‌توانم کمکت کنم؟</p>
         )}
 
         {messages.map((msg) => (
@@ -110,14 +111,10 @@ function AIChat({ onClose }) {
             در حال دریافت پاسخ...
           </div>
         )}
-
       </div>
 
       {/* Input */}
-      <form
-        onSubmit={handleSendMessage}
-        className="flex gap-2 border-t p-3"
-      >
+      <form onSubmit={handleSendMessage} className="flex gap-2 border-t p-3">
         <input
           type="text"
           value={message}
@@ -135,7 +132,6 @@ function AIChat({ onClose }) {
           ارسال
         </button>
       </form>
-
     </div>
   );
 }
